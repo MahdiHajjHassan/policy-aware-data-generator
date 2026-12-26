@@ -1,0 +1,34 @@
+{
+  "agent/north": [
+    "ticket_id",
+    "region",
+    "priority",
+    "customer_email",
+    "resolved"
+  ],
+  "agent/south": [
+    "ticket_id",
+    "region",
+    "priority",
+    "resolved"
+  ],
+  "billing/north": [
+    "ticket_id",
+    "region",
+    "customer_email",
+    "refund_cents",
+    "resolved"
+  ],
+  "billing/south": [
+    "ticket_id",
+    "region",
+    "refund_cents",
+    "resolved"
+  ],
+  "vendor/north": [
+    "ticket_id",
+    "region",
+    "priority",
+    "resolved"
+  ]
+}

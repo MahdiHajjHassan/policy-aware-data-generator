@@ -1,7 +1,21 @@
 # PolicyForge | Permission-Aware Development Data
 
 > [!CAUTION]
-> **Confidential work and public design.** This showcase contains no Thales implementation or data and carries no employer endorsement. The original generator is unavailable; this repository contains its public design and static example files, not a runnable generator. The expanded delivery controls are design recommendations. Country rules and records are fictional, and diagrams explain the design.
+> **Confidential work and public design.** This showcase contains no Thales implementation or data and carries no employer endorsement. The original employee generator remains unavailable. The PolicyForge showcase contains its public design and static examples. The expanded delivery controls are design recommendations. Country rules and records are fictional, and diagrams explain the design.
+
+## Try ScopeFixtures
+
+[ScopeFixtures](scopefixtures/) is a standalone Python tool for testing which fields an application receives. It uses fictional support tickets. A billing user in the north sees a customer email address. In the south, that column disappears.
+
+From the repository root, run this example with Python 3.10 or newer.
+
+```sh
+cd scopefixtures
+python -m scopefixtures generate examples/tickets.json --role billing --region south --count 2 --format csv
+python -m scopefixtures check examples/tickets.json examples/columns.json
+```
+
+The [MIT license](scopefixtures/LICENSE) covers only the ScopeFixtures directory. The tool was developed independently of the original employee generator.
 
 ## Give each development team the data shape it is allowed to use
 

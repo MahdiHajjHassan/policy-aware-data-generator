@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "fields": {
+    "ticket_id": {"type": "id"},
+    "region": {"type": "region"},
+    "priority": {"type": "choice", "values": ["normal", "high", "urgent"]},
+    "customer_email": {"type": "email"},
+    "refund_cents": {"type": "integer", "min": 0, "max": 5000},
+    "resolved": {"type": "boolean"}
+  },
+  "roles": {
+    "agent": {
+      "regions": ["north", "south"],
+      "allow": ["ticket_id", "region", "priority", "customer_email", "resolved"]
+    },
+    "billing": {
+      "regions": ["north", "south"],
+      "allow": ["ticket_id", "region", "customer_email", "refund_cents", "resolved"]
+    },
+    "vendor": {
+      "regions": ["north"],
+      "allow": ["ticket_id", "region", "priority", "resolved"]
+    }
+  },
+  "regions": {
+    "north": {"allow": ["ticket_id", "region", "priority", "customer_email", "refund_cents", "resolved"]},
+    "south": {"allow": ["ticket_id", "region", "priority", "refund_cents", "resolved"]}
+  }
+}

@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "scopefixtures"
+version = "0.1.0"
+description = "Generate deterministic synthetic fixtures and check role-specific column changes in CI."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+dependencies = []
+keywords = ["fixtures", "testing", "synthetic-data"]
+
+[project.scripts]
+scopefixtures = "scopefixtures.__main__:main"
+
+[tool.setuptools]
+packages = ["scopefixtures"]

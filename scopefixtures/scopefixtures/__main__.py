@@ -5,6 +5,7 @@ import csv
 import json
 import sys
 from difflib import unified_diff
+from pathlib import Path
 
 from . import Policy, load_json
 
@@ -16,6 +17,7 @@ def _render(value):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
+    commands.add_parser("example", help="print a sample ticket policy as JSON")
     generate = commands.add_parser("generate", help="emit one role and region")
     generate.add_argument("policy")
     generate.add_argument("--role", required=True)
@@ -32,6 +34,14 @@ def main(argv=None):
     check.add_argument("baseline")
     args = parser.parse_args(argv)
     try:
+        if args.command == "example":
+            # Wheels package the same examples alongside this module.
+            folder = Path(__file__).resolve().parent
+            sample = folder / "examples" / "tickets.json"
+            if not sample.is_file() and (folder.parent / "pyproject.toml").is_file():
+                sample = folder.parent / "examples" / "tickets.json"
+            sys.stdout.write(sample.read_text(encoding="utf-8"))
+            return 0
         policy = Policy.load(args.policy)
         if args.command == "snapshot":
             sys.stdout.write(_render(policy.snapshot()))

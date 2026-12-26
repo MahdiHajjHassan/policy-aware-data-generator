@@ -13,8 +13,25 @@ requires-python = ">=3.10"
 dependencies = []
 keywords = ["fixtures", "testing", "synthetic-data"]
 
+authors = [{name = "Mahdi Hajj Hassan"}]
+classifiers = [
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3 :: Only",
+    "Topic :: Software Development :: Testing",
+    "Operating System :: OS Independent",
+]
+
+[project.urls]
+Documentation = "https://github.com/MahdiHajjHassan/policy-aware-data-generator/tree/main/scopefixtures"
+Repository = "https://github.com/MahdiHajjHassan/policy-aware-data-generator"
+Issues = "https://github.com/MahdiHajjHassan/policy-aware-data-generator/issues"
+
 [project.scripts]
 scopefixtures = "scopefixtures.__main__:main"
 
 [tool.setuptools]
-packages = ["scopefixtures"]
+packages = ["scopefixtures", "scopefixtures.examples"]
+package-dir = {"scopefixtures.examples" = "examples"}
+
+[tool.setuptools.package-data]
+"scopefixtures.examples" = ["*.json"]

@@ -116,6 +116,12 @@ def run_cli(*args):
 
 
 class CommandTests(unittest.TestCase):
+    def test_example_reproduces_reviewed_columns(self):
+        code, out, err = run_cli("example")
+        self.assertEqual((code, err), (0, ""))
+        self.assertEqual(out, CONFIG.read_text(encoding="utf-8"))
+        self.assertEqual(Policy(json.loads(out)).snapshot(), load_json(SNAPSHOT))
+
     def test_check_success(self):
         self.assertEqual(run_cli("check", CONFIG, SNAPSHOT), (0, "", ""))
 

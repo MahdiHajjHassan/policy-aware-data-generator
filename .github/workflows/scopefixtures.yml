@@ -5,6 +5,12 @@ on:
   pull_request:
     paths: ["scopefixtures/**", ".github/workflows/scopefixtures.yml"]
   workflow_dispatch:
+    inputs:
+      publish:
+        description: "Publish the tested distribution to PyPI from main"
+        required: true
+        type: boolean
+        default: false
 permissions:
   contents: read
 jobs:
@@ -22,6 +28,37 @@ jobs:
         with:
           python-version: ${{ matrix.python }}
       - run: python -m unittest discover -s tests
-      - run: python -m pip install .
+      - run: python -m pip install build twine
+      - run: python -m build
+      - run: python -m twine check --strict dist/*
+      - run: python -m pip install dist/*.whl
+      - name: Test the installed package outside the checkout
+        run: |
+          baseline="$PWD/examples/columns.json"
+          cd "$RUNNER_TEMP"
+          scopefixtures example > tickets.json
+          scopefixtures check tickets.json "$baseline"
+          scopefixtures generate tickets.json --role billing --region south --count 2
       - run: scopefixtures check examples/tickets.json examples/columns.json
       - run: scopefixtures generate examples/tickets.json --role agent --region south --count 2
+      - name: Save tested release files
+        if: matrix.python == '3.14'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: scopefixtures-dist
+          path: scopefixtures/dist/
+          if-no-files-found: error
+
+  publish:
+    needs: test
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.publish && github.repository == 'MahdiHajjHassan/policy-aware-data-generator'
+    runs-on: ubuntu-latest
+    environment: pypi
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: scopefixtures-dist
+          path: dist
+      - uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # release/v1

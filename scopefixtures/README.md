@@ -7,6 +7,22 @@ A billing page works in the north. In the south it crashes because the API
 omits `customer_email`. A fixture with every field populated hides that bug.
 ScopeFixtures generates the two response shapes from one JSON policy.
 
+## Install from GitHub
+
+In a Python 3.10+ virtual environment with Git installed, run the following
+commands in an empty directory. The first command installs the current main
+branch. The second saves the bundled sample policy.
+
+```sh
+python -m pip install "git+https://github.com/MahdiHajjHassan/policy-aware-data-generator.git@main#subdirectory=scopefixtures"
+scopefixtures example > tickets.json
+scopefixtures generate tickets.json --role billing --region south --count 2 --format csv
+```
+
+To review future changes, save the initial column list with
+`scopefixtures snapshot tickets.json > columns.json`. After editing the policy,
+run `scopefixtures check tickets.json columns.json` to see the diff.
+
 ## Try it in a checkout
 
 Run these commands from the directory containing `pyproject.toml`. No install
@@ -43,7 +59,7 @@ intentionally repeat them.
 python -m scopefixtures check examples/tickets.json examples/columns.json
 ```
 
-In [tickets.json](examples/tickets.json), add `"customer_email"` to the south
+In [tickets.json](https://github.com/MahdiHajjHassan/policy-aware-data-generator/blob/main/scopefixtures/examples/tickets.json), add `"customer_email"` to the south
 region's allow list. Run the check again. The diff will show two new exposures,
 one for agents and one for billing. A reviewer can decide whether both are intended.
 
@@ -53,7 +69,7 @@ one for agents and one for billing. A reviewer can decide whether both are inten
 | 1 | The reviewed snapshot differs |
 | 2 | Invalid input, unreadable file or denied scope |
 
-The [snapshot](examples/columns.json) records permitted role/region pairs and
+The [snapshot](https://github.com/MahdiHajjHassan/policy-aware-data-generator/blob/main/scopefixtures/examples/columns.json) records permitted role/region pairs and
 ordered column names. It does not track field types, values or actual API responses.
 For an intentional change, inspect a candidate before replacing the baseline.
 
@@ -73,7 +89,7 @@ assert all("customer_email" not in ticket for ticket in tickets)
 assert all("refund_cents" in ticket for ticket in tickets)
 ```
 
-The [billing report tests](tests/test_report.py) exercise the same report with
+The [billing report tests](https://github.com/MahdiHajjHassan/policy-aware-data-generator/blob/main/scopefixtures/tests/test_report.py) exercise the same report with
 both shapes. The southern report falls back to “Unavailable” for the contact
 while still showing the refund amount.
 
@@ -82,7 +98,7 @@ Then use `scopefixtures` in place of `python -m scopefixtures`.
 
 ## Write your own policy
 
-Start from the [ticket example](examples/tickets.json). Version 1 accepts
+Start from the [ticket example](https://github.com/MahdiHajjHassan/policy-aware-data-generator/blob/main/scopefixtures/examples/tickets.json). Version 1 accepts
 `fields`, `roles` and `regions`. Names start with a letter or underscore and
 can contain ASCII letters, digits, underscores and hyphens.
 
@@ -110,5 +126,5 @@ verbatim into output. Treat CSV as data when importing into spreadsheets.
 The caller chooses the role and region. Keep authorization checks in your
 application. This tool neither authenticates users nor sanitizes existing records.
 
-See [contributing](CONTRIBUTING.md) for test commands and [LICENSE](LICENSE)
+See [contributing](https://github.com/MahdiHajjHassan/policy-aware-data-generator/blob/main/scopefixtures/CONTRIBUTING.md) for test commands and [LICENSE](https://github.com/MahdiHajjHassan/policy-aware-data-generator/blob/main/scopefixtures/LICENSE)
 for the MIT terms covering this tool.
